@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С Новым Годом🎄</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      min-height: 100vh;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+   /* ===== ФОНЫ ===== */
+#bg-base,
+#bg-overlay {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+/* основной фон — ВСЕГДА ВИДЕН */
+#bg-base {
+  background-image: url("1p.jpg"); /* ПК по умолчанию */
+}
+
+/* второй фон — появляется и исчезает */
+#bg-overlay {
+  background-image: url("2p.jpg");
+  opacity: 0;
+  animation: fadeOverlay 2s infinite ease-in-out;
+}
+
+/* мобильные версии */
+@media (max-width: 767px) {
+  #bg-base {
+    background-image: url("1m.jpg");
+  }
+  #bg-overlay {
+    background-image: url("2m.jpg");
+  }
+}
+
+/* анимация второго слоя */
+@keyframes fadeOverlay {
+  0%   { opacity: 0; }
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+    /* ===== СНЕГ ===== */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    /* ===== КОНТЕНТ ===== */
+    header {
+      text-align: center;
+      padding: 50px 20px 20px;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin: 40;
+      color: #FFF;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #FFF;
+    }
+
+    .card {
+      max-width: 650px;
+      margin: 30px auto 60px;
+      background: white;
+      border-radius: 25px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .poem {
+      font-size: 1.3em;
+      line-height: 1.6;
+      margin: 25px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    .poem.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #FFF;
+      padding-bottom: 30px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2em;
+      }
+      .poem {
+        font-size: 1.15em;
+      }
+      .card {
+        margin: 20px 15px 50px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Фон -->
+<div id="bg-base"></div>
+<div id="bg-overlay"></div>
+
+
+<header>
+  <h1>С Новым Годом 2026! 🎄</h1>
+  <div class="subtitle">Папуль! Поздравляю с Новым Годом и желаю много-много здоровья.<br>Пусть в доме всегда будет тепло, свет и радость.<br>Очень-очень люблю!</div>
+</header>
+
+<div class="card">
+  <div class="poem">
+    Пусть Новый год подарит свет,<br>
+    Здоровья, счастья, долгих лет,<br>
+    Удачи море, море смеха,<br>
+    И, конечно же, успеха!
+  </div>
+
+  <div class="poem">
+    Тебе желаю жить легко,<br>
+    И весело, и интересно,<br>
+    И чтобы складывалось всё,<br>
+    И всё было всегда чудесно!
+  </div>
+
+  <div class="poem">
+    Пусть все исполнятся мечты,<br>
+    Улыбка пусть сияет ярко,<br>
+    Желаю мира, доброты,<br>
+    И замечательных подарков!
+  </div>
+</div>
+
+<footer>
+  Сделано с большооооой-большоооой любовью 🤍
+</footer>
+
+<script>
+ 
+  /* ===== ПОЯВЛЕНИЕ СТИХОВ ===== */
+  const poems = document.querySelectorAll('.poem');
+  poems.forEach((poem, i) => {
+    setTimeout(() => {
+      poem.classList.add('show');
+    }, 1000 + i * 2000);
+  });
+
+  /* ===== СНЕГ ===== */
+  function createSnowflake() {
+    const snowflake = document.createElement('div');
+    snowflake.className = 'snowflake';
+    snowflake.textContent = '❄';
+    snowflake.style.left = Math.random() * 100 + 'vw';
+    snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+    snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+      snowflake.remove();
+    }, 8000);
+  }
+
+  setInterval(createSnowflake, 300);
+</script>
+
+</body>
+</html>
